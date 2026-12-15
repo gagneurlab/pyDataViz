@@ -158,7 +158,7 @@ Selecting different values for the order $m$ of the polynomial has a huge impact
 #| fig-width: 4
 #| fig-height: 4
 # NOTE: a degree-9 polynomial needs at least 10 distinct x values.
-# We therefore add one additional x very close to the first one (same trick as in the R version).
+# We therefore add one additional x very close to the first one.
 
 x2 = np.concatenate([x, [x[0] + 0.001]])
 y2 = np.concatenate([y, [y[0]]])

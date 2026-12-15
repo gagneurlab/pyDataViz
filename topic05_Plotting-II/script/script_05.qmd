@@ -47,7 +47,7 @@ Methods of this chapter assume numeric variables. If encountered, categorical va
 We denote $n$ the number of observations, $p$ the number of variables, and $\mathbf{X}$ the $n \times p$ data matrix.
 
 ## Data matrix preparation
-We use a subset of the base R `mtcars` dataset consisting of 10 rows (cars) and four selected variables. We store this data into the numeric matrix `mat`. For ease, we give full names (rather than abbreviations) to the columns and keep the row names (car names).
+We use a subset of the plotnine `mtcars` dataset consisting of 10 rows (cars) and four selected variables. We store this data into the numeric matrix `mat`. For ease, we give full names (rather than abbreviations) to the columns and keep the row names (car names).
 
 ```{python}
 from plotnine.data import mtcars
@@ -829,8 +829,8 @@ By now, you should be able to:
   * definition
   * property: maximize variance
   * property: uncorrelated components
-  * compute and plot a PCA representation in R
-  * compute the proportion of explained variance in R
+  * compute and plot a PCA representation in Python
+  * compute the proportion of explained variance in Python
   
   
 ## Resources

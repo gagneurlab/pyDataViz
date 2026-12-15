@@ -534,7 +534,7 @@ df_conseq_filter = df_conseq[df_conseq.z == False]
 df_conseq_filter["x"].corr(df_conseq_filter["y"])
 ```
 
-Hence, beautiful Hollywood stars tend to act worse than than less beautiful stars.
+Hence, beautiful Hollywood stars tend to act worse than less beautiful stars.
 
 This paradox is known as Berkson's paradox ^[<https://en.wikipedia.org/wiki/Berkson%27s_paradox>]. Berkson originally reported the paradox on patient data collected in a hospital. As these patients are in the hospital because they are sick, risk factors for their diseases, which do not correlate in the general population, happen to negatively correlate among them. Studies based on hospital data only can suffer from such bias.
 

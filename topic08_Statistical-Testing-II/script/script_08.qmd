@@ -155,6 +155,8 @@ P &= 2\min \left\{p(T \leq T_\text{obs}| H_0), p(T \geq T_\text{obs}| H_0) \righ
 \end{aligned}
 $$ {#eq-p-val-binom}
 
+Note that for discrete distribution, this number can exceed 1. In this case, we cap it to 1.
+
 ```{python}
 #| echo: false
 #| fig-align: center
@@ -492,13 +494,13 @@ print(
 )
 ```
 
-Note that the function reports the $t$-statistic and the degrees of freedom, in addition to the $p$-value. Moreover, our data contains `nan` values, so we need to tell `ttest_ind` fundtion to ignore them and not include into calculation (by setting flag `nan_policy = "omit"`); otherwise returned values will be all `nan`s.
+Note that the function reports the $t$-statistic and the degrees of freedom, in addition to the $p$-value. Moreover, our data contains `nan` values, so we need to tell `ttest_ind` function to ignore them and not include into calculation (by setting flag `nan_policy = "omit"`); otherwise returned values will be all `nan`s.
 
 ## Unequal variance (Welch's test) in Python
 
-* In practice, one does not assume equal variances and this leads to slightly different degree. Such test is known as Welch's test. 
+* In practice, one does not assume equal variances and the resulting distribution can be approximated with different, non-integer, degrees of freedom. Such test is known as Welch's test.
 
-* By defualt `ttest_ind` assumes equal variances and runs classiclat $t$-test. To run Welch's test in Python we can use `ttest_ind` with parameter `equal_var=False`: 
+* By default `ttest_ind` assumes equal variances and runs classical $t$-test. To run Welch's test in Python we can use `ttest_ind` with parameter `equal_var=False`: 
 ```{python}
 test_res = ttest_ind(
     a=dt[dt["genotype"] == "Lab strain"]["growth_rate"].values, 
@@ -807,10 +809,10 @@ In Python you can use function `spearmanr` (analogous to `pearsonr`). Applied to
 
 ```{python}
 from scipy.stats import spearmanr
-spearmanr(dt_tan["x"], dt_tan["tan_x"])
+spearmanr(anscombe_df4["x"], anscombe_df4["y"])
 ```
 
-We see that the Spearman test would not reject, which makes sense, as the rank is less likely to be mislead by the outlier data point. ^[This being said, the test rightfully warns of the large number of ties, so in this case the Spearman $P$-value may not be the last word on the matter either. With data like this, we should always take a step back and think carefully whether it can really answer the questions we are trying to ask of it.] Generally, the Spearman test is less powerful than Pearson when the data is actually Gaussian, but it is more robust to outliers and captures monotonic, yet non-linear, relationships. In practice, the Spearman test is often used.
+We see that the Spearman test would not reject, which makes sense, as the rank is less likely to be misled by the outlier data point. ^[This being said, the test rightfully warns of the large number of ties, so in this case the Spearman $P$-value may not be the last word on the matter either. With data like this, we should always take a step back and think carefully whether it can really answer the questions we are trying to ask of it.] Generally, the Spearman test is less powerful than Pearson when the data is actually Gaussian, but it is more robust to outliers and captures monotonic, yet non-linear, relationships. In practice, the Spearman test is often used.
 
 
 ## Testing associations of two variables: Overview

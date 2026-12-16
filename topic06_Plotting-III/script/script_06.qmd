@@ -521,7 +521,7 @@ The fun paradox comes when we restrict our analysis to the Hollywood stars:
 
 ```{python}
 ## x associates with y when z is TRUE
-df_conseq_filter = df_conseq[df_conseq.z == False]
+df_conseq_filter = df_conseq[df_conseq.z == True]
 (
     ggplot(df_conseq_filter, aes(x="x", y="y")) +
     geom_point(alpha=0.5) +

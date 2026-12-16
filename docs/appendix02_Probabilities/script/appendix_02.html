@@ -319,27 +319,6 @@ window.Quarto = {
 </header>
 
 
-<!-- ```{r include=FALSE}
-options("width"=80)
-knitr::opts_chunk$set(echo=TRUE, warning=FALSE, message=FALSE, cache=T, 
-    results="show",
-    out.width="400px", out.height="250px",
-    fig.align="center",
-    dpi=200, tidy = TRUE, tidy.opts=list(width.cutoff=80))
-
-error_hook <- knitr::knit_hooks$get("error")
-knitr::knit_hooks$set(
-  error = function(x, options) {
-    if (!is.null(n <- options$linewidth)) {
-      x = knitr:::split_lines(x)
-      if (any(nchar(x) > n))
-        x = strwrap(x, width = n)
-      x = paste(x, collapse = '\n')
-    }
-    error_hook(x, options)
-  }
-)
-``` -->
 <div class="hidden">
 <p><span class="math display">\[
 \newcommand{\E}{\mathbb{E}}
